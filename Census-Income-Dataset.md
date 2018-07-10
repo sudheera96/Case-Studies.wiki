@@ -278,7 +278,7 @@ Before proceeding to the modeling stage, let’s look at numeric variables and r
 > num_train[,.N,age][order(age)]
 > num_train[,.N,wage_per_hour][order(-N)]
 ````
-Similarly, you should check other variables also. After this activity, we are clear that more than 70-80% of the observations are 0 in these variables. Let’s bin these variables accordingly. I used a decision tree to determine the range of resultant bins. However, it will be interested to see how 0-25, 26-65, 66-90 works (discerned from plots above).  You should try it sometime later!
+Similarly, you should check other variables also. After this activity, we are clear that more than 70-80% of the observations are 0 in these variables. Let’s bin these variables accordingly. I used a decision tree to determine the range of resultant bins.
 ````
 #bin age variable 0-30 31-60 61 - 90
 > num_train[,age:= cut(x = age,breaks = c(0,30,60,90),include.lowest = TRUE,labels = c("young","adult","old"))]
@@ -316,7 +316,7 @@ In such situations, we should use elements of confusion matrix. 123
 * Precision = (TP/TP+FP)
 * Recall = Sensitivity
 * F score = 2 * (Precision * Recall)/ (Precision + Recall) – It is the harmonic mean of precision and recall. It is used to compare several models side-by-side. Higher the better.
-In quest of better accuracy, we’ll use various techniques used on imbalanced classification. For modeling purpose, we’ll use the fantastic mlr package, which I use(over) these days. I hope you’ve read the recommended article mentioned above because if you are unfamiliar with these techniques, chances are you would lose the way moving forward.
+In quest of better accuracy, we’ll use various techniques used on imbalanced classification. For modeling purpose, we’ll use the fantastic mlr package, which I use(over) these days. 
 ````
 #combine data and make test & train files
 > d_train <- cbind(num_train,cat_train)
